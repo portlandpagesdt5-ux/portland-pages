@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Clifftop Morning Walk",
+    "start": "2025-08-10T09:30:00+01:00",
+    "end": "2025-08-10T11:30:00+01:00",
+    "venue": "Tout Quarry Sculpture Park",
+    "address": "Portland, DT5",
+    "price": "Free",
+    "description": "A relaxed guided walk with local history and geology notes.",
+    "url": "https://example.org/walks",
+    "organiser": "Friends of Tout Quarry",
+    "category": "Outdoors",
+    "tags": ["walking", "family"],
+    "accessibility": ["step-free options", "dogs welcome"]
+  },
+  {
+    "id": "sample-2",
+    "title": "Open Mic at Bluefish",
+    "start": "2025-08-15T19:30:00+01:00",
+    "end": "2025-08-15T22:30:00+01:00",
+    "venue": "Bluefish Café",
+    "address": "Chiswell, DT5",
+    "price": "Pay what you can",
+    "description": "Music, spoken word, and friendly crowd. Sign-up from 7pm.",
+    "url": "https://example.org/openmic",
+    "organiser": "Bluefish",
+    "category": "Music",
+    "tags": ["live", "open‑mic"],
+    "accessibility": ["accessible toilet"]
+  },
+  {
+    "id": "sample-3",
+    "title": "Sailing: Harbour Taster",
+    "start": "2025-08-22T10:00:00+01:00",
+    "end": "2025-08-22T13:00:00+01:00",
+    "venue": "Portland Marina",
+    "address": "Osprey Quay, DT5",
+    "price": "£25",
+    "description": "Beginner taster on sheltered water. All kit supplied.",
+    "url": "https://example.org/sailing",
+    "organiser": "Local Sailing School",
+    "category": "Sport",
+    "tags": ["sailing", "beginner"],
+    "accessibility": ["lifejackets provided"]
+  },
+  {
+    "id": "sample-4",
+    "title": "Community Litter Pick",
+    "start": "2025-09-01T10:00:00+01:00",
+    "end": "2025-09-01T12:00:00+01:00",
+    "venue": "Chesil Cove",
+    "address": "DT5",
+    "price": "Free",
+    "description": "Bags and pickers provided. Meet by the slipway.",
+    "url": "https://example.org/cleanup",
+    "organiser": "Portland Environmental Group",
+    "category": "Community",
+    "tags": ["volunteer", "environment"],
+    "accessibility": ["family friendly"]
+  }
+]

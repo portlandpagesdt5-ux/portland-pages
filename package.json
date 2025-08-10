@@ -1,0 +1,10 @@
+{
+  "name": "portland-pages",
+  "version": "1.0.0",
+  "description": "Portland Pages event submission bot",
+  "main": "index.js",
+  "type": "module",
+  "dependencies": {
+    "openai": "^4.0.0"
+  }
+}

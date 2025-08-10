@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portland Pages — What’s On</title>
+  <meta name="description" content="Free listings for events, activities and opportunities on the Isle of Portland." />
+  <link rel="preload" href="events.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn-link {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-link:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Portland Pages</h1>
+      <p class="tagline">What’s on in Portland — clear, useful, community-run.</p>
+      <div class="header-actions">
+        <a href="submit.html" class="btn-link">Submit an Event</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sponsor strip (top) -->
+  <aside class="sponsor-strip" aria-label="Sponsors">
+    <div class="wrap">
+      <a class="sponsor" href="#" aria-label="Sponsor 1">Your sponsor here</a>
+      <a class="sponsor" href="#" aria-label="Sponsor 2">Local business</a>
+      <a class="sponsor" href="#" aria-label="Sponsor 3">Community partner</a>
+    </div>
+  </aside>
+
+  <main class="wrap">
+    <section class="controls" aria-labelledby="controls-title">
+      <h2 id="controls-title" class="visually-hidden">Filters</h2>
+      <div class="controls-row">
+        <label>
+          Month
+          <select id="monthSelect" aria-label="Select month"></select>
+        </label>
+
+        <label>
+          Category
+          <select id="categorySelect" aria-label="Select category">
+            <option value="">All</option>
+          </select>
+        </label>
+
+        <label class="search">
+          Search
+          <input id="searchInput" type="search" placeholder="artist, venue, tag…" aria-label="Search events">
+        </label>
+      </div>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+
+    <!-- Sponsor block (inline) -->
+    <aside class="sponsor-block" aria-label="Featured partner">
+      <h2>Featured Partner</h2>
+      <p>Become a monthly sponsor and support local culture. From £200/mo.</p>
+      <a href="#" class="btn">Learn more</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Submit an event: Use the <a href="submit.html">Submit an Event page</a> to add yours.</p>
+      <p class="small">© <span id="year"></span> Portland Pages. Built for clarity and community.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

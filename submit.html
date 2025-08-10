@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Submit an Event – Portland Pages</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body {
+  display: flex;
+  gap: 20px;
+  font-family: sans-serif;
+  margin: 20px;
+}
+#chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+.message {
+  margin-bottom: 10px;
+}
+.message.user { font-weight: bold; }
+.message.bot { color: #333; }
+#inputBar {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+#inputBar input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+}
+#inputBar button {
+  padding: 10px;
+  border: none;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+#preview {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 250px;
+}
+.preview-field {
+  margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+
+<div id="chat">
+  <div id="messages"></div>
+  <div id="inputBar">
+    <input type="text" id="userInput" placeholder="Type here...">
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<div id="preview">
+  <h3>Live Event Preview</h3>
+  <div class="preview-field"><strong>Title:</strong> <span id="prev-title"></span></div>
+  <div class="preview-field"><strong>Date:</strong> <span id="prev-date"></span></div>
+  <div class="preview-field"><strong>Time:</strong> <span id="prev-time"></span></div>
+  <div class="preview-field"><strong>Venue:</strong> <span id="prev-venue"></span></div>
+  <div class="preview-field"><strong>Price:</strong> <span id="prev-price"></span></div>
+  <div class="preview-field"><strong>Link:</strong> <span id="prev-link"></span></div>
+  <div class="preview-field"><strong>Description:</strong> <span id="prev-desc"></span></div>
+</div>
+
+<script>
+const messagesEl = document.getElementById('messages');
+const inputEl = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+
+let eventData = {};
+let conversation = [];
+
+function appendMessage(text, sender) {
+  const div = document.createElement('div');
+  div.className = `message ${sender}`;
+  div.textContent = text;
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  appendMessage(text, 'user');
+  conversation.push({ role: 'user', content: text });
+  inputEl.value = '';
+
+  try {
+    const res = await fetch('/.netlify/functions/pp-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ conversation, eventData })
+    });
+    const data = await res.json();
+    appendMessage(data.reply, 'bot');
+    conversation.push({ role: 'assistant', content: data.reply });
+    eventData = data.event || eventData;
+    updatePreview(eventData);
+  } catch (err) {
+    appendMessage('Error contacting the bot.', 'bot');
+  }
+}
+
+function updatePreview(ev) {
+  document.getElementById('prev-title').textContent = ev.title || '';
+  document.getElementById('prev-date').textContent = ev.date || '';
+  document.getElementById('prev-time').textContent = ev.time || '';
+  document.getElementById('prev-venue').textContent = ev.venue || '';
+  document.getElementById('prev-price').textContent = ev.price || '';
+  document.getElementById('prev-link').textContent = ev.link || '';
+  document.getElementById('prev-desc').textContent = ev.description || '';
+}
+
+sendBtn.addEventListener('click', sendMessage);
+inputEl.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+
+// Greet user on page load
+appendMessage('Hi! Tell me about your event — you can write it all in one go. I’ll pull out the details and ask follow-ups if anything’s missing. Say “done” when you’re finished.', 'bot');
+</script>
+
+</body>
+</html>
